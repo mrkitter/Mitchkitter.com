@@ -377,10 +377,20 @@ ul {
   position: relative;
   min-height: 100svh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
+}
+
+/* Empty spacer above the content. It and the scroll indicator below the
+   content split the leftover height equally, which keeps the content
+   centered. The indicator never shrinks below its own height, so on short
+   screens the buttons can't run into it. */
+.hero::before {
+  content: '';
+  flex: 1 1 0;
 }
 
 .hero-bg {
@@ -467,14 +477,14 @@ ul {
   transition-delay: 0.45s;
 }
 
-/* Scroll indicator */
+/* Scroll indicator: fills the space below the content, cue at the bottom.
+   No padding here: it would make this spacer bigger than the one above. */
 .hero-scroll-indicator {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  flex: 1 1 0;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.4rem;
   z-index: 2;
@@ -491,6 +501,7 @@ ul {
 .scroll-arrow {
   width: 20px;
   height: 20px;
+  margin-bottom: 2rem; /* distance from the bottom of the hero */
   border-right: 2px solid var(--color-accent);
   border-bottom: 2px solid var(--color-accent);
   transform: rotate(45deg);
@@ -625,6 +636,16 @@ ul {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem 3rem;
+}
+
+/* Between phone and wide desktop widths the four items don't fit on one
+   line, so show them as a 2 x 2 grid instead of an uneven wrap. */
+@media (min-width: 481px) and (max-width: 1150px) {
+  .research-meta-grid {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
 }
 
 .research-meta-item {
@@ -1678,6 +1699,7 @@ ul {
    ============================================================ */
 @media print {
   .site-header,
+  .hero::before,
   .hero-scroll-indicator,
   .nav-hamburger,
   .mobile-menu {
